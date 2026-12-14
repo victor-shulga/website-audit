@@ -64,14 +64,13 @@ const C = {
   robots_block_all: { area: "seo", p: "P0", title: "robots.txt blocks the whole site", why: "Search engines are told not to crawl anything; organic leads go to zero.", fix: "Remove 'Disallow: /' for User-agent: * unless the site is intentionally private." },
   noindex_home: { area: "seo", p: "P0", title: "Homepage is set to noindex", why: "The homepage will drop out of search results.", fix: "Remove noindex from the robots meta tag / X-Robots-Tag header." },
   noindex: { area: "seo", p: "P1", title: "Page is set to noindex", why: "The page will not appear in search; fine for thank-you pages, a loss for service pages.", fix: "Remove noindex if the page should rank.", manual: true },
-  no_title: { area: "seo", p: "P1", title: "Missing <title>", why: "Search results and browser tabs show the raw URL; fewer clicks from search.", fix: "Write a unique title: what you do + for whom, 30–60 characters." },
-  title_length: { area: "seo", p: "P3", title: "Title too short or too long", why: "Too long gets cut in search results; too short wastes the most-read line.", fix: "Keep titles at roughly 30–60 characters." },
+  no_title: { area: "seo", p: "P1", title: "Missing <title>", why: "Search results and browser tabs show the raw URL; fewer clicks from search.", fix: "Write a unique title: what you do + for whom, key words first." },
+  title_length: { area: "seo", p: "P3", title: "Title too short", why: "A one-word title wastes the most-read line of the search result.", fix: "Say what you do and for whom; put the key words first." },
   dup_title: { area: "seo", p: "P2", title: "Same title on several pages", why: "Search engines cannot tell which page answers which query.", fix: "Give each page a unique title." },
-  no_description: { area: "seo", p: "P2", title: "Missing meta description", why: "Search engines pick a random snippet; the result reads worse than competitors'.", fix: "Write a 120–160 character description with the offer and a reason to click." },
-  description_length: { area: "seo", p: "P3", title: "Meta description too short or too long", why: "Gets cut or looks thin in search results.", fix: "Aim for 120–160 characters." },
+  no_description: { area: "seo", p: "P2", title: "Missing meta description", why: "The search engine builds the snippet from page text alone; you lose the chance to suggest the offer.", fix: "Write a short unique description with the offer and a reason to click; start with the key pages." },
+  description_length: { area: "seo", p: "P3", title: "Meta description too short", why: "A couple of words gives the searcher no reason to click.", fix: "Describe the offer and who it is for in one or two sentences." },
   dup_description: { area: "seo", p: "P3", title: "Same meta description on several pages", why: "Duplicate snippets lower click-through from search.", fix: "Write a unique description per page." },
   no_h1: { area: "seo", p: "P2", title: "No visible H1", why: "The main heading tells search engines and visitors what the page is about.", fix: "Add one H1 that states the offer of the page." },
-  multi_h1: { area: "seo", p: "P3", title: "More than one H1", why: "Dilutes the main topic signal of the page.", fix: "Keep one H1; turn the rest into H2." },
   no_canonical: { area: "seo", p: "P3", title: "No canonical tag", why: "Duplicate URLs (with/without slash, parameters) can split ranking signals.", fix: "Add <link rel=\"canonical\"> pointing to the preferred URL." },
   canonical_offsite: { area: "seo", p: "P1", title: "Canonical points to another domain", why: "Tells search engines to rank a different site instead of this page.", fix: "Point the canonical to this page's own URL.", manual: true },
   no_og: { area: "seo", p: "P3", title: "Missing Open Graph tags", why: "Links shared on LinkedIn or in messengers show no image or a random one; fewer clicks from social.", fix: "Add og:title, og:description and og:image (1200×630)." },
@@ -215,16 +214,15 @@ export function analyze(raw) {
     if (noindex) add(p.url === homeUrl ? "noindex_home" : "noindex", { url: p.url, evidence: d.robots || p.xRobots });
     if (!d.title.trim()) add("no_title", { url: p.url });
     else {
-      if (d.title.length < 15 || d.title.length > 65) add("title_length", { url: p.url, key: "", evidence: `${d.title.length} chars: «${d.title.slice(0, 80)}»` });
+      if (d.title.length < 15) add("title_length", { url: p.url, key: "", evidence: `${d.title.length} chars: «${d.title.slice(0, 80)}»` });
       titles.set(d.title, [...(titles.get(d.title) || []), p.url]);
     }
     if (!d.description) add("no_description", { url: p.url, key: "" });
     else {
-      if (d.description.length < 50 || d.description.length > 165) add("description_length", { url: p.url, key: "", evidence: `${d.description.length} chars` });
+      if (d.description.length < 50) add("description_length", { url: p.url, key: "", evidence: `${d.description.length} chars` });
       descs.set(d.description, [...(descs.get(d.description) || []), p.url]);
     }
     if (!d.h1.length) add("no_h1", { url: p.url, key: "" });
-    else if (d.h1.length > 1) add("multi_h1", { url: p.url, key: "", evidence: d.h1.slice(0, 3).map(h => `«${h.slice(0, 60)}»`) });
     if (!d.canonical) add("no_canonical", { url: p.url, key: "" });
     else if (hostOf(d.canonical) !== hostOf(p.url) && hostOf(d.canonical).replace(/^www\./, "") !== hostOf(p.url).replace(/^www\./, "")) add("canonical_offsite", { url: p.url, evidence: d.canonical });
     if (!d.og.title || !d.og.image) add("no_og", { url: p.url, key: "", evidence: ["og:title", "og:description", "og:image"].filter(k => !d.og[k.split(":")[1]]).join(", ") + " missing" });

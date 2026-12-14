@@ -121,7 +121,7 @@ Details, thresholds and the priority rules are in
 | Accessibility | axe-core injected into each page, WCAG 2.0/2.1 A + AA tags |
 | Performance | Lighthouse mobile on the homepage; browser timing (TTFB, LCP, CLS, weight, requests) on every page |
 | Conversion path | first-screen CTA on desktop and phone, clicks to contact, email / phone / booking / lead form, testimonials, cases, logos, numbers |
-| SEO basics | title, description, one H1, canonical, Open Graph, noindex, robots.txt, sitemap.xml |
+| SEO basics | title, description, H1, canonical, Open Graph, noindex, robots.txt, sitemap.xml |
 
 ## Rules
 

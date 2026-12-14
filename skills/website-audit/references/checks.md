@@ -10,7 +10,7 @@ Everything below is measured by `scripts/audit.mjs` and turned into findings by
 | P0 | Blocks leads or breaks the site | page 4xx/5xx, form posts to a dead URL, no contact path within 2 clicks, homepage scrolls sideways on phones, no viewport meta, homepage noindex, robots.txt blocks everything, broken link in the navigation |
 | P1 | Loses leads on a common path | no CTA in the first screen (desktop or phone), uncaught JS error, broken internal link, unlabeled form fields, insecure resources, LCP over 4 s, Lighthouse under 50, missing title |
 | P2 | Friction or lost reach | low contrast and other serious axe rules, small tap targets, missing meta description, no H1, no sitemap, no testimonials / cases, heavy page |
-| P3 | Polish | minor axe rules, tiny text, title/description length, missing canonical / Open Graph, layout shift under 0.25 |
+| P3 | Polish | minor axe rules, tiny text, title or description of a couple of words, missing canonical / Open Graph, layout shift under 0.25 |
 
 Area score = 100 − (30 × P0 + 12 × P1 + 5 × P2 + 1 × P3) for that area, floor 0.
 Performance uses the Lighthouse score instead when Lighthouse ran.
@@ -93,10 +93,25 @@ All heuristics; anything uncertain is tagged «check manually».
 
 ## SEO basics
 
-Title (present, 15–65 chars, unique), meta description (present, 50–165 chars,
-unique), exactly one visible H1, canonical (present, same domain), Open Graph
+Title (present, at least 15 chars, unique), meta description (present, at least
+50 chars, unique), a visible H1, canonical (present, same domain), Open Graph
 title / description / image, robots meta and `X-Robots-Tag` noindex, robots.txt
 present and not blocking everything, sitemap.xml present.
+
+### Not reported on purpose
+
+Other tools flag these and a client may ask. They are not findings here:
+
+- **Long title or description**: Google sets no limit, it cuts the line to fit the screen
+  ([titles](https://developers.google.com/search/docs/appearance/title-link),
+  [snippets](https://developers.google.com/search/docs/appearance/snippet)).
+- **Several H1, heading order, word count, meta keywords**: no effect on Google ranking
+  ([starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)).
+  Mention headings only when several look equally prominent and the main title is unclear.
+- **No FAQ schema**: FAQ results left Google on 2026-05-07
+  ([changelog](https://developers.google.com/search/updates)).
+- **No llms.txt or "AI schema"**: Google Search does not use them
+  ([AI guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)).
 
 ## What it does not do
 

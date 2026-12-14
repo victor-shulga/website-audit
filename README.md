@@ -36,7 +36,7 @@ new site gives you the «after» numbers
 | Bugs | console errors, uncaught exceptions, 4xx/5xx responses, mixed content, broken images, broken internal links, form targets (checked with HEAD, never submitted) |
 | Accessibility | axe-core with the WCAG 2.0 / 2.1 A and AA rules |
 | Performance | Lighthouse (mobile) on the homepage, browser timing on every page |
-| SEO basics | title, meta description, one H1, canonical, Open Graph, noindex, robots.txt, sitemap.xml |
+| SEO basics | title, meta description, H1, canonical, Open Graph, noindex, robots.txt, sitemap.xml |
 
 Conversion checks are heuristics. Anything the script is unsure about is marked
 «check manually», and the skill tells Claude how to resolve it from the screenshots.
